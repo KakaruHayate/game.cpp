@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 #pragma once
 
 // Internal GGUF I/O helpers.  Not part of the public API.

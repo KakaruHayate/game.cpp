@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 #include "midi_writer.h"
 
 #include "game_ggml/errors.h"

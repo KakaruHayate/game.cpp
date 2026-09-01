@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 #pragma once
 
 // High-level Model API.  PIMPL-backed so that consumers never include any

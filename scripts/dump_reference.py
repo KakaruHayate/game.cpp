@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Dump PyTorch reference tensors for C++ numerical-parity tests.
 
 Each invocation produces a set of `.bin` files under the given output

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Numerical-parity tests for RoPE variants (task 4).
 
 #include <gtest/gtest.h>

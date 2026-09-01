@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Compare PyTorch and ggml extract outputs on the same waveform, with
 bit-exact alignment of the D3PM random sequence.
 

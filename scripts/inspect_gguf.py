@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Inspect a GAME GGUF file produced by convert_pt_to_gguf.py."""
 
 from __future__ import annotations

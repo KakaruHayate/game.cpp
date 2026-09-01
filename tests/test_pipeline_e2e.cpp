@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Full pipeline parity test (task 9).
 //
 // Runs Model::infer on a ~2 s synthetic waveform with the same random

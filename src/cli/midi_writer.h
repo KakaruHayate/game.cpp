@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 #pragma once
 
 // Minimal Standard MIDI File (SMF) type-0 writer.  Emits a single track

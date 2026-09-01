@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Task 1 smoke test: verify backend selection + version reporting work.
 
 #include <gtest/gtest.h>

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Minimal third-party integration example.
 //
 // Loads a GAME GGUF, reads a 44100 Hz mono WAV file (via any loader of your

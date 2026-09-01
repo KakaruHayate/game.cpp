@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Benchmark PyTorch vs ggml on the same waveform with bit-exact RNG replay.
 
 Runs each backend in a fresh subprocess (so peak RSS is isolated from the

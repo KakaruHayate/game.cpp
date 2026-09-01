@@ -378,5 +378,12 @@ after download.  To update a dependency, change its `GIT_TAG` (or ggml's
 
 ## License
 
-MIT — same as the parent [GAME project](https://github.com/openvpi/GAME).  Redistributions should
-also carry the upstream license notices listed in the table above.
+[MPL-2.0](LICENSE) — Mozilla Public License 2.0.
+
+This project grew out of [KCKT0112/GAME-ggml](https://github.com/KCKT0112/GAME-ggml) (MIT) and
+retains [openvpi/GAME](https://github.com/openvpi/GAME) (MIT) as its parity reference. Those MIT
+grants are irrevocable and are not superseded by this repository's license — portions derived from
+them remain available under MIT as well.
+
+Redistributions must also carry the upstream license notices listed in the table above; see
+[NOTICE.md](NOTICE.md) for the full provenance record.

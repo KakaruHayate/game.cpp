@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 #pragma once
 
 // Full definition of Model::Impl, only visible to code in this repo.

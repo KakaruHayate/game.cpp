@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 #pragma once
 
 // Mel spectrogram extractor matching lib.feature.mel.StretchableMelSpectrogram

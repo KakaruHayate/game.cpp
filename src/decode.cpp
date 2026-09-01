@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 #include "game_ggml/decode.h"
 
 #include <algorithm>

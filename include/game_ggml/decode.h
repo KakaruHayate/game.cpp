@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 #pragma once
 
 // Decoding helpers for boundary + pitch.  These operate on plain CPU

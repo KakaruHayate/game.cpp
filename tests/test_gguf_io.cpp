@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Tests for gguf_io.cpp (GgufFile + parse_flat_int_object + load_config).
 //
 // Strategy:

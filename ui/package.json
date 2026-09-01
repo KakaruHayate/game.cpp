@@ -14,7 +14,7 @@
     "name": "KakaruHayate",
     "email": "kakaru@game-midi-studio.invalid"
   },
-  "license": "MIT",
+  "license": "MPL-2.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/KakaruHayate/game.cpp.git"

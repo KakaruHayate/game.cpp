@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 #pragma once
 
 // EBFBackbone (encoder branch) — wraps the input projection, stack of EBF

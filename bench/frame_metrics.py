@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Recompute frame-level metrics (presF1/RMSE/RPA/OA) for the refreshed GGML
 rows against the stored torch-CUDA fp32 no-cache baseline (report.py formulas).
 

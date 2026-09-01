@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 #include "ops_rope.h"
 
 #include "game_ggml/errors.h"

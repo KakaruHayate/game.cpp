@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Slicer / MIDI / text writer unit tests (task 10).
 
 #include <gtest/gtest.h>

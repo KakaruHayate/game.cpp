@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 #pragma once
 
 // RMS-silence-based waveform slicer.  Port of GAME's `inference/slicer2.py`.

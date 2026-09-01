@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Multi-backend verification for game_ggml_cli.
 
 Runs the same waveform through the CPU / Vulkan / CUDA CLI builds

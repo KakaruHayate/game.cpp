@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 #pragma once
 
 // Helpers for loading GGUF tensors into a ggml context + backend buffer.

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 name: ci
 
 # Multi-platform build + oudep packaging for GAME-ggml CLI.

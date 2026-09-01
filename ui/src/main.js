@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 'use strict';
 const {
   app, BrowserWindow, ipcMain, dialog, shell, Menu

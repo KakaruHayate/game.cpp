@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 #pragma once
 
 // Feed-forward variants used inside EBF / JEBF blocks.

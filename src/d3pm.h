@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 #pragma once
 
 // D3PM-specific helpers (time schedule, randomised boundary dropping).

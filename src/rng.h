@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 #pragma once
 
 // Abstract random-source interface so tests can inject PyTorch-dumped

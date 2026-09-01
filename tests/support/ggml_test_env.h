@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 #pragma once
 
 // Common GoogleTest fixture: owns a ggml backend, a compute context, and a

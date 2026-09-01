@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 #include "ggml_test_env.h"
 
 #include "../../src/backend.h"

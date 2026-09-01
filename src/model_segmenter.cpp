@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 #include "model_segmenter.h"
 
 #include "game_ggml/errors.h"

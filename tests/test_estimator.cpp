@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Estimator E2E parity test (task 8).
 
 #include <gtest/gtest.h>

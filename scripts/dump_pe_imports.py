@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Print the PE import table of one or more binaries (CI diagnostic helper).
 
 Usage:

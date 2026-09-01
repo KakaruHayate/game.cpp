@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 #include "d3pm.h"
 
 #include "rng.h"

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Mel spectrogram + WAV loader parity tests (task 6).
 
 #include <gtest/gtest.h>

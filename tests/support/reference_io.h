@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 #pragma once
 
 // Reference-dump I/O for numerical-parity tests against PyTorch.

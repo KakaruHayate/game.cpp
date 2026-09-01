@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 #pragma once
 
 // Joint attention (pool stream ⋈ x stream) + PJAC + JEBF block.

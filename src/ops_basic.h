@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 #pragma once
 
 // Internal building blocks (graph builders) for elementary ops shared across

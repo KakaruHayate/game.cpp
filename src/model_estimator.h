@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 #pragma once
 
 // Estimator (JEBFBackbone) — consumes `x_est` from the encoder plus the

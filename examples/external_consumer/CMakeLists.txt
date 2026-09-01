@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 # Minimal example showing how to consume game_ggml as a third-party library.
 #
 # Usage:

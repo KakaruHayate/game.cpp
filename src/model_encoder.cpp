@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 #include "model_encoder.h"
 
 #include "ops_basic.h"

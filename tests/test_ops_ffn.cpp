@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Numerical-parity tests for GLUFFN + CgMLP (task 4).
 
 #include <gtest/gtest.h>

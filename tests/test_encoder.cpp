@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Full-encoder E2E parity test against a PyTorch reference (task 5).
 //
 // Walks through the encoder stage by stage (input_proj, each EBF block,

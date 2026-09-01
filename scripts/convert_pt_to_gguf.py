@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Convert a GAME PyTorch checkpoint directory into a single GGUF file.
 
 Usage:

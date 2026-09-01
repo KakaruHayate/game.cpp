@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 #pragma once
 
 // Simple WAV loader living in the CLI layer (dr_wav-backed).

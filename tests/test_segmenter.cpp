@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Segmenter + D3PM tests (task 7).
 
 #include <gtest/gtest.h>

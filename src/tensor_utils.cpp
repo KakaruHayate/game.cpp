@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 #include "tensor_utils.h"
 
 #include <ggml-alloc.h>

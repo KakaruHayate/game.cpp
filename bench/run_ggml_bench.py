@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Re-run the GGML rows of the 7-channel benchmark under the original conditions.
 
 Mirrors dbcache_ablation/{bench_ggml.ps1, ggml_n8.py}: 60 s wav, no slice,

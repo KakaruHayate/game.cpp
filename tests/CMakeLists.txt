@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 # Test suite.  Only built when GAME_GGML_BUILD_TESTS=ON.
 include(FetchContent)
 

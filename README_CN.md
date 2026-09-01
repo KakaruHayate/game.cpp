@@ -309,5 +309,11 @@ ctest --test-dir build --output-on-failure
 
 ## 许可
 
-MIT —— 与上游 [GAME 项目](https://github.com/openvpi/GAME) 相同。再分发时也应附带上表列出的上游许可声明。
+[MPL-2.0](LICENSE) —— Mozilla Public License 2.0。
+
+本工作起源于 [KCKT0112/GAME-ggml](https://github.com/KCKT0112/GAME-ggml)（MIT），并保留
+[openvpi/GAME](https://github.com/openvpi/GAME)（MIT）作为对齐参考。这些 MIT 授权不可撤销，
+也不因本仓库许可变更而失效——源自其中的部分仍可按 MIT 使用。
+
+再分发时还应附带上表列出的上游许可声明；完整出处记录见 [NOTICE.md](NOTICE.md)。
 

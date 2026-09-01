@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Numerical-parity tests for the basic ops (task 3) against PyTorch dumps.
 //
 // These tests require the .bin files produced by
