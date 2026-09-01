@@ -12,11 +12,16 @@ Apple Silicon), CUDA, or Vulkan.  Drop-in replacement for
 ## Origin & Credits
 
 This work grew out of [KCKT0112/GAME-ggml](https://github.com/KCKT0112/GAME-ggml)
-(native C++/ggml GAME inference — CPU/Metal/CUDA/Vulkan) and its web variant
+(native C++/ggml GAME inference — CPU/Metal/CUDA/Vulkan, MIT).  We build on the
+model, the operator set, and the weight layout first ported there, and retain the
+[GAME](https://github.com/openvpi/GAME) PyTorch original as the parity reference.
+
+The Electron UI in `ui/` follows the *design language* of
 [KCKT0112/web-game](https://github.com/KCKT0112/web-game) (Web Generative
-Adaptive MIDI Extractor).  We build on the model, the operator set, and the
-weight layout first ported there, and retain the [GAME](https://github.com/openvpi/GAME)
-PyTorch original as the parity reference.
+Adaptive MIDI Extractor) — light theme, drop zone, status dots, 88-key piano
+roll, log console.  That project ships **no license** (all rights reserved by
+default), so **no code was taken from it**: every file under `ui/` was authored
+in this repository.  See [NOTICE.md](NOTICE.md).
 
 ## Highlights
 

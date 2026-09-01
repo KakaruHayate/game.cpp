@@ -7,10 +7,14 @@
 ## 缘起与致谢（Origin & Credits）
 
 本工作起源于 [KCKT0112/GAME-ggml](https://github.com/KCKT0112/GAME-ggml)
-（原生 C++/ggml GAME 推理——CPU/Metal/CUDA/Vulkan）及其 Web 变体
-[KCKT0112/web-game](https://github.com/KCKT0112/web-game)（Web 生成式自适应
-MIDI 提取器）。我们沿用最早在那两个项目中移植的模型、算子集合与权重布局，
-并以 [GAME](https://github.com/openvpi/GAME) PyTorch 原版作为逐位对齐的参考基准。
+（原生 C++/ggml GAME 推理——CPU/Metal/CUDA/Vulkan，MIT）。我们沿用最早在该项目中
+移植的模型、算子集合与权重布局，并以 [GAME](https://github.com/openvpi/GAME)
+PyTorch 原版作为逐位对齐的参考基准。
+
+`ui/` 下的 Electron 界面借鉴了 [KCKT0112/web-game](https://github.com/KCKT0112/web-game)
+（Web 生成式自适应 MIDI 提取器）的**设计语言**——浅色主题、拖放区、状态点、88 键
+钢琴卷帘、日志控制台。该项目**无任何许可文件**（默认保留所有权利），因此本仓库
+**未从中取用任何代码**：`ui/` 下每个文件均在本仓库原创编写。详见 [NOTICE.md](NOTICE.md)。
 
 ## 特性亮点
 
