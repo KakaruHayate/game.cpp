@@ -178,6 +178,14 @@ int cmd_inspect(int argc, char ** argv) {
 //   uint32_t n_samples
 //   float[n_samples] waveform    (mono, 44.1kHz, [-1,1])
 //
+// V2 frame: magic 0x32525653 ("SVR2") then a 48-byte packed header
+// (language, seed, nsteps, seg_threshold, seg_radius, est_threshold,
+//  n_samples, n_known, n_ts, t0) followed by
+//   float[n_samples] waveform
+//   float[n_known]   known word durations in seconds (optional)
+//   float[n_ts]      explicit D3PM schedule (optional; overrides t0/nsteps)
+// Responses (ready/notes/error) are identical to V1.
+//
 // stdout responses (newline-terminated JSON):
 //   {"type":"ready"}                                  after model load
 //   {"type":"notes","count":N,"notes":[{"o":..,"d":..,"p":..,"v":0|1},...]}
@@ -188,6 +196,7 @@ int cmd_inspect(int argc, char ** argv) {
 namespace serv_proto {
 constexpr std::uint32_t MAGIC_INFERENCE = 0x53455256u;  // "VRES"
 constexpr std::uint32_t MAGIC_QUIT      = 0x54495155u;  // "UQIT"
+constexpr std::uint32_t MAGIC_INFERENCE_V2 = 0x32525653u;  // "SVR2"
 
 #pragma pack(push, 1)
 struct RequestHeader {
@@ -202,6 +211,28 @@ struct RequestHeader {
 };
 #pragma pack(pop)
 static_assert(sizeof(RequestHeader) == 36, "RequestHeader must be 36 bytes");
+
+// V2 request: extends V1 with optional known word durations and an explicit
+// D3PM schedule.  Payload order after the 48-byte header:
+//   float[n_samples] waveform
+//   float[n_known]   known_durations (seconds; empty = unconstrained)
+//   float[n_ts]      d3pm_ts (empty = d3pm_t0 + nsteps default schedule)
+#pragma pack(push, 1)
+struct RequestHeaderV2 {
+    std::uint32_t magic;
+    std::int32_t  language;
+    std::uint64_t seed;
+    std::int32_t  nsteps;
+    float         seg_threshold;
+    std::int32_t  seg_radius;
+    float         est_threshold;
+    std::uint32_t n_samples;
+    std::uint32_t n_known;
+    std::uint32_t n_ts;
+    float         t0;
+};
+#pragma pack(pop)
+static_assert(sizeof(RequestHeaderV2) == 48, "RequestHeaderV2 must be 48 bytes");
 }  // namespace serv_proto
 
 // Read exactly n bytes from a binary stream; returns false on EOF/error.
@@ -275,17 +306,22 @@ int cmd_serve(int argc, char ** argv) {
     std::string err_msg;
 
     while (true) {
-        if (!read_exact(std::cin, reinterpret_cast<char *>(&hdr),
-                        sizeof(hdr))) {
+        // Peek the magic first so the V2 header (48 bytes) and the V1 header
+        // (36 bytes) can share the same stream.
+        std::uint32_t magic = 0;
+        if (!read_exact(std::cin, reinterpret_cast<char *>(&magic),
+                        sizeof(magic))) {
             // Clean EOF on stdin → exit gracefully.
             std::fprintf(stderr, "[serve] stdin closed, exiting\n");
             break;
         }
-        if (hdr.magic == serv_proto::MAGIC_QUIT) {
+        if (magic == serv_proto::MAGIC_QUIT) {
+            // The quit frame carries no payload.
             std::fprintf(stderr, "[serve] quit signal received\n");
             break;
         }
-        if (hdr.magic != serv_proto::MAGIC_INFERENCE) {
+        if (magic != serv_proto::MAGIC_INFERENCE &&
+            magic != serv_proto::MAGIC_INFERENCE_V2) {
             err_msg = "bad magic in request header";
             std::printf("{\"type\":\"error\",\"message\":\"%s\"}\n",
                         json_escape(err_msg).c_str());
@@ -293,6 +329,42 @@ int cmd_serve(int argc, char ** argv) {
             std::fprintf(stderr, "[serve] %s\n", err_msg.c_str());
             break;
         }
+
+        std::uint32_t n_known = 0;
+        std::uint32_t n_ts = 0;
+        float t0 = 0.0f;
+        if (magic == serv_proto::MAGIC_INFERENCE_V2) {
+            serv_proto::RequestHeaderV2 v2{};
+            v2.magic = magic;
+            // magic was already consumed; read the rest of the fixed header.
+            if (!read_exact(std::cin,
+                            reinterpret_cast<char *>(&v2) + sizeof(magic),
+                            sizeof(v2) - sizeof(magic))) {
+                std::fprintf(stderr, "[serve] truncated v2 header, exiting\n");
+                break;
+            }
+            hdr.magic = static_cast<std::uint32_t>(v2.magic);
+            hdr.language = v2.language;
+            hdr.seed = v2.seed;
+            hdr.nsteps = v2.nsteps;
+            hdr.seg_threshold = v2.seg_threshold;
+            hdr.seg_radius = v2.seg_radius;
+            hdr.est_threshold = v2.est_threshold;
+            hdr.n_samples = v2.n_samples;
+            n_known = v2.n_known;
+            n_ts = v2.n_ts;
+            t0 = v2.t0;
+        } else {
+            hdr.magic = magic;
+            if (!read_exact(std::cin,
+                            reinterpret_cast<char *>(&hdr) + sizeof(magic),
+                            sizeof(hdr) - sizeof(magic))) {
+                // Clean EOF/trailing short read on stdin → exit gracefully.
+                std::fprintf(stderr, "[serve] stdin closed, exiting\n");
+                break;
+            }
+        }
+
         if (hdr.n_samples == 0 || hdr.n_samples > 100u * 1024u * 1024u) {
             err_msg = "n_samples out of range";
             std::printf("{\"type\":\"error\",\"message\":\"%s\"}\n",
@@ -311,6 +383,34 @@ int cmd_serve(int argc, char ** argv) {
             std::fflush(stdout);
             break;
         }
+        if (n_known > 100000u || n_ts > 1024u) {
+            err_msg = "known_durations or ts count out of range";
+            std::printf("{\"type\":\"error\",\"message\":\"%s\"}\n",
+                        json_escape(err_msg).c_str());
+            std::fflush(stdout);
+            break;
+        }
+
+        std::vector<float> known_durations(n_known);
+        if (n_known && !read_exact(std::cin,
+                                   reinterpret_cast<char *>(known_durations.data()),
+                                   known_durations.size() * sizeof(float))) {
+            err_msg = "truncated known_durations payload";
+            std::printf("{\"type\":\"error\",\"message\":\"%s\"}\n",
+                        json_escape(err_msg).c_str());
+            std::fflush(stdout);
+            break;
+        }
+        std::vector<float> d3pm_ts(n_ts);
+        if (n_ts && !read_exact(std::cin,
+                                reinterpret_cast<char *>(d3pm_ts.data()),
+                                d3pm_ts.size() * sizeof(float))) {
+            err_msg = "truncated d3pm_ts payload";
+            std::printf("{\"type\":\"error\",\"message\":\"%s\"}\n",
+                        json_escape(err_msg).c_str());
+            std::fflush(stdout);
+            break;
+        }
 
         // Build InferParams from the header.
         InferParams p;
@@ -320,13 +420,16 @@ int cmd_serve(int argc, char ** argv) {
         p.boundary_threshold = hdr.seg_threshold;
         p.boundary_radius    = hdr.seg_radius;
         p.note_threshold     = hdr.est_threshold;
+        p.d3pm_t0            = t0;
+        p.known_durations    = std::move(known_durations);
+        p.d3pm_ts            = std::move(d3pm_ts);
 
         InferResult r;
         try {
-            auto t0 = std::chrono::steady_clock::now();
+            auto started = std::chrono::steady_clock::now();
             r = model->infer(waveform.data(), waveform.size(), p);
             auto dt = std::chrono::duration<double>(
-                          std::chrono::steady_clock::now() - t0).count();
+                          std::chrono::steady_clock::now() - started).count();
             std::fprintf(stderr,
                 "[serve] inferred %zu notes from %u samples in %.3fs\n",
                 r.notes.size(), hdr.n_samples, dt);

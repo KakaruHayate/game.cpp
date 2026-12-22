@@ -850,6 +850,11 @@ InferResult Model::Impl::infer_with_rng(
 
     std::vector<std::uint8_t> known(T, 0);
     std::vector<std::uint8_t> mask(T, 1);
+    if (!params.known_durations.empty()) {
+        known = game_ggml::format_boundaries(
+            params.known_durations.data(), params.known_durations.size(),
+            static_cast<std::size_t>(T), cfg.inference.timestep());
+    }
     std::vector<std::uint8_t> boundaries(known);
 
     std::vector<std::int32_t> noise_mod(T);

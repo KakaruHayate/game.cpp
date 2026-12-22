@@ -35,6 +35,13 @@ struct InferParams {
     // Note presence gate (on sigmoid'd estimator logits).
     float note_threshold = 0.2f;
 
+    // Known word/note durations (seconds) converted to immutable boundary
+    // markers, mirroring the Python reference's dur2bd / known_boundaries
+    // path.  The last duration is only used to close the final region, so
+    // boundaries are placed at the rounded cumulative durations of all but
+    // the last entry.  Empty = unconstrained segmentation.
+    std::vector<float> known_durations;
+
     // Seed for the internal Mersenne Twister that drives the D3PM random
     // boundary removal.  Set to a fixed value for reproducible runs.
     std::uint64_t seed = 0;
