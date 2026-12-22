@@ -147,7 +147,7 @@ jobs:
             pkg_ext: ""
             lib_glob: "libggml*.so*"
 
-          - os: macos-14
+          - os: macos-15
             name: macos-arm64-metal
             backend: metal
             cmake_extra: "-DGAME_GGML_METAL=ON -DGGML_LTO=ON -DCMAKE_OSX_ARCHITECTURES=arm64"
@@ -155,7 +155,7 @@ jobs:
             pkg_ext: ""
             lib_glob: "libggml*.dylib"
 
-          - os: macos-14
+          - os: macos-15-intel
             name: macos-x64-metal
             backend: metal
             cmake_extra: "-DGAME_GGML_METAL=ON -DGGML_LTO=ON -DCMAKE_OSX_ARCHITECTURES=x86_64"
